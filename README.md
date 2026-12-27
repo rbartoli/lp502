@@ -50,8 +50,8 @@ You need a **USB-A to USB-A cable** and `adb` (Android platform-tools). Such cab
 On the projector:
 
 1. Skip Wi-Fi during setup.
-2. Open Settings → **Other** → **Settings**, which is the full Android settings.
-3. Open **About** and press **Build** seven times, then open **Developer options**.
+2. Open the full Android settings. From the original home screen that is Settings → **Other** → **Settings**.
+3. Go to **Device preferences** → **About** and press **Android TV OS build** seven times, then open **Developer options**.
 4. Turn on **USB debugging** and **USB0 device mode**. The second one makes the USB port act as a device.
 5. Disconnect every other Android device, wireless ones too, so that every command reaches the projector.
 6. Connect the cable to the computer and accept "Allow USB debugging?" on the projector.
