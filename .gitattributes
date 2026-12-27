@@ -1,0 +1,4 @@
+# Magisk needs LF line endings in module.prop and the module scripts, and the
+# host scripts run under sh: keep LF on Windows checkouts too.
+*.sh        text eol=lf
+module.prop text eol=lf

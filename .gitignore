@@ -1,0 +1,9 @@
+lp502-backup-*/
+lp502-module.zip
+init_boot_a.patched
+*.apk
+*.img
+*.stock
+*.expected
+*.readback
+device.txt

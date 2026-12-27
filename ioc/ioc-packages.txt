@@ -1,0 +1,16 @@
+# Package names to look for. "LP-502" = confirmed present on a stock
+# Bauhn/Maginon LP-502 dump (2026-11-26); others are known from
+# similar projectors that also report as ADT-3 (probonopd, maximilian-sh,
+# battleof3/XDA, HUMAN Security). Retrieved/compiled 2026-12-08.
+
+com.fotas.wanapp          # LP-502 — system-UID FOTA app, hardcoded hosts ppmovie.cc/vivosoc.cc/xyzpov.cc
+com.adups.fota            # LP-502 — Adups OTA updater (2016 Kryptowire backdoor history)
+com.chiptrip.assist       # LP-502 — system UID, enabled accessibility service, INSTALL_PACKAGES/MASTER_CLEAR/RECOVERY
+com.chiptrip.clearmemory  # LP-502 — system UID, Tencent Bugly telemetry
+com.android.toofifi       # LP-502 — system UID miracast, mphotool.com upload
+com.toofifi.miracast      # LP-502 — launcher, same cert/UID
+com.hotack.silentsdk      # known HY300/ADT-3 residential-proxy malware (absent on the LP-502 tested)
+com.hotack.writesn        # known HY300/ADT-3 residential-proxy malware (absent on the LP-502 tested)
+com.hotack.screensaversdk # same family
+com.htc.storeos           # sibling ADT-3 builds
+com.htc.otaupdate         # sibling ADT-3 builds

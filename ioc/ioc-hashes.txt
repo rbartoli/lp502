@@ -1,0 +1,24 @@
+# SHA-256 hashes of artifacts from a stock LP-502 (build Projector_aw_202607301825,
+# dumped read-only over USB adb on 2026-11-26). Hashes only — no binaries are
+# distributed. Prefix comments note where each artifact lives on the device.
+
+# /vendor/bin/hw/tvserver — root process owning the 0.0.0.0:1234 debug console
+0f22febb0432c352cbd970f15f0605c9da8b7059c7b4da667ce684b9deb5e0e3  tvserver
+# /vendor/lib/lib_dp_shell.so — CF-Vision dp_shell console library, with a
+# hardcoded login (static analysis 2026-12-08)
+73f3b78d5b352a3e5bfcf25ccf49201735932f7ddc67f1bca60e43aea3d9cea5  lib_dp_shell.so
+# /system/bin/runin.sh — factory burn-in script, started at boot
+8e6270aaa6ad30298c41ed019cc54c5b4d6ebdc731feefdc4bea53779bd43e53  runin.sh
+
+# Vendor APKs pulled from the unit (all signed by the platform cert below)
+a9cf7ecfb5c12a39e74738655f5d5117689087758ce301f5d2d0ba3a1c45d8c8  ClearMemory.apk          (com.chiptrip.clearmemory)
+cdf4ffee7671c2de3202bbdac71dce884c56275806b0f79cbb2658a56f8642e6  FTMiracastApp.apk        (com.toofifi.miracast)
+09ab167f910ebbf14e642e859fabea9870f345869c9e20a3bc726826440805a8  adups_fota.apk            (com.adups.fota)
+35d1d47d253ef50eaf1a3bfede712f878e756a58adf6fc43fa9063458663c8cf  chiptrip_assist.apk       (com.chiptrip.assist)
+f02a9944e57055b15db67e628363303134a59466f0406b86e451433e1cc8374a  factorytool.apk
+66449b7ef00f0c40c56356975f67b8489b7ea2007984e710645e76d468491de1  fotas_wanapp.apk          (com.fotas.wanapp)
+73ea1194a4d790463a4e9f1351f4c9b8f3224f34bc4fe663712ffb2e4104447d  tranScreen.apk
+
+# Signing certificate shared by all vendor APKs above. Subject:
+# C=TW, ST=TW, L=New Taipei, O=Micro-Star, OU=Research Center, CN=rc, emailAddress=rc@msi.com
+16af60cf2f399316e974d3c81078cd3afed3c2485922c89e4f7aa64350e0d749  signing-cert (sha256 of DER)

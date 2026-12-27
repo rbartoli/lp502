@@ -1,0 +1,35 @@
+# Domains / hosts observed in, or published for, this firmware chain.
+# Sources: (ours) strings extracted from the vendor APKs pulled from a stock
+# LP-502 on 2026-11-26 (see the teardown evidence); (HUMAN) HUMAN Security
+# Satori BADBOX 2.0 report 2025-03-05 + BADBOX 3.0 (2026-11); (Kavan00)
+# Kavan00/Android-Projector-C2-Malware. Retrieved 2026-12-08.
+# Lines starting with # are comments. One host per line. Block subdomains too:
+# an exact-match blocklist misses hosts below the names listed here.
+
+# --- present in the LP-502's own vendor APKs (2026-11-26 dump) ---
+pa1.ppmovie.cc            # (ours) com.fotas.wanapp
+xyzpov.cc                 # (ours) com.fotas.wanapp
+random.vivosoc.cc         # (ours) com.fotas.wanapp
+fota5p.adups.cn           # (ours) com.adups.fota OTA
+fota5p.adups.com          # (ours) com.adups.fota OTA
+server.mphotool.com       # (ours) toofifi miracast app API + log upload
+mphotool.com              # (ours) toofifi log upload
+android.bugly.qq.com      # (ours) Tencent Bugly telemetry (clearmemory, factorytool)
+astat.bugly.cros.wr.pvp.net  # (ours) Bugly
+astat.bugly.qcloud.com    # (ours) Bugly
+h.trace.qq.com            # (ours) Bugly
+stat.visionular.cn        # (ours) tranScreen stats
+stat.visionular.com       # (ours) tranScreen stats
+develop.waxrain.com       # (ours) tranScreen dev endpoint (contains a hardcoded RFC1918 IP)
+
+# --- published BADBOX 2.0 / 3.0 C2 infrastructure (HUMAN Security) ---
+ipmoyu.com                # (HUMAN) BADBOX 2.0
+catmore88.com             # (HUMAN) BADBOX 2.0
+ad3g.com                  # (HUMAN) BADBOX 2.0
+admoyu.com                # (HUMAN) BADBOX 2.0
+moyu88.xyz                # (HUMAN) BADBOX 2.0
+bitemores.com             # (HUMAN) BADBOX 2.0
+file.longtv.tv            # (HUMAN) LongTV hidden-ads / sideload C2
+drgdj.top                 # (HUMAN) BADBOX 3.0 (2026)
+pixelpioneerss.com        # (HUMAN) BADBOX 3.0 (2026)
+thedynamicleap.com        # (HUMAN) BADBOX 3.0 (2026)
