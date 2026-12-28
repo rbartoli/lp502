@@ -17,14 +17,15 @@ No firmware is hosted here. The scripts read, patch and restore the partitions o
 
 ## What the check finds
 
-On the stock unit I tested (build `Projector_aw_202607301825`, Android 14) it prints 14 flags. After the clean and the module, 5 are left.
+On the stock unit I tested (build `Projector_aw_202607301825`, Android 14) it prints 15 flags. After the clean and the module, 5 are left.
 
 | Finding | Why it matters | After the module |
 |---|---|---|
 | `/system/bin/qw`, a renamed `su` daemon started as root at boot | A root service nobody told you about | Hidden, not running |
 | `runin.sh`, the factory burn-in script, still started at boot | Factory tooling on a retail unit, and it takes settings from shared storage | Hidden, not running |
 | `com.chiptrip.assist`, a system app with an enabled accessibility service and permission to install apps and wipe the device | It logged the apps I opened | Disabled |
-| `com.fotas.wanapp`, a system app with `ppmovie.cc`, `vivosoc.cc` and `xyzpov.cc` hard-coded | It can talk to servers you have no reason to trust | Disabled |
+| `com.android.fungo`, a preinstalled app store signed "CHIHI" | It can download code from its server and run it. The security firm Synthient [lists this app](https://synthient.com/blog/chihi-long-live-the-installer) in its report on the Chihi malware | Disabled |
+| `com.fotas.wanapp`, a system app with `ppmovie.cc`, `vivosoc.cc` and `xyzpov.cc` hard-coded | It contains the same loader, and it can also install apps without asking | Disabled |
 | `com.adups.fota`, the Adups updater | In 2016, Adups software on other makers' phones was [found sending user data to China](https://www.ftc.gov/business-guidance/blog/2018/04/lesson-blu-make-right-privacy-security-calls-when-working-service-providers) | Disabled |
 | `com.chiptrip.clearmemory`, `com.android.toofifi`, `com.toofifi.miracast` | Preinstalled apps with telemetry or log-upload addresses in them | Disabled |
 | A root process, `tvserver`, listening on tcp/1234 on every interface | A debug console whose password is hard-coded in the firmware | **Still running**. The firewall drops it, not yet tested from outside |
@@ -122,7 +123,7 @@ adb reboot
 
 **4. Check again, and take root back.** Run `./check-lp502.sh` a minute after the reboot. It should print the module's log, say that the firewall re-check is running, and show 5 flags. Without the log, the module isn't running, whatever the count. Either way, turn **Shell** off in Magisk's Superuser tab, or anyone with a cable and an approved computer has root.
 
-At every boot, the module hides `qw`, `runin.sh` and `preinstall` (which reinstalls the vendor's apps), drops tcp/1234 from the network, disables the six apps in the table, and removes the accessibility service. It doesn't modify `/system`. The port rule goes in during startup and is checked every 30 seconds, so the port can be open for a moment.
+At every boot, the module hides `qw`, `runin.sh` and `preinstall` (which reinstalls the vendor's apps), drops tcp/1234 from the network, disables the seven apps in the table, and removes the accessibility service. It doesn't modify `/system`. The port rule goes in during startup and is checked every 30 seconds, so the port can be open for a moment.
 
 ### What it doesn't do
 
@@ -139,7 +140,8 @@ So keep it on a guest network, and block the domains in `ioc/ioc-domains.txt`, w
 2. Turn the apps back on. The accessibility service stays off unless you enable it in Settings:
    ```sh
    for p in com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota \
-            com.fotas.wanapp com.android.toofifi com.toofifi.miracast; do
+            com.fotas.wanapp com.android.fungo com.android.toofifi \
+            com.toofifi.miracast; do
      adb shell pm enable "$p" || break
    done
    ```

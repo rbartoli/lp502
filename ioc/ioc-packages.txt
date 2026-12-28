@@ -4,6 +4,7 @@
 # battleof3/XDA, HUMAN Security). Retrieved/compiled 2026-12-08.
 
 com.fotas.wanapp          # LP-502 — system-UID FOTA app, hardcoded hosts ppmovie.cc/vivosoc.cc/xyzpov.cc
+com.android.fungo         # LP-502 — preinstalled app store signed CN=CHIHI, lib_autorun loader, seed listed in Synthient's Chihi report
 com.adups.fota            # LP-502 — Adups OTA updater (2016 Kryptowire backdoor history)
 com.chiptrip.assist       # LP-502 — system UID, enabled accessibility service, INSTALL_PACKAGES/MASTER_CLEAR/RECOVERY
 com.chiptrip.clearmemory  # LP-502 — system UID, Tencent Bugly telemetry

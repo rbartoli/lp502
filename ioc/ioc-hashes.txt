@@ -19,6 +19,10 @@ f02a9944e57055b15db67e628363303134a59466f0406b86e451433e1cc8374a  factorytool.ap
 66449b7ef00f0c40c56356975f67b8489b7ea2007984e710645e76d468491de1  fotas_wanapp.apk          (com.fotas.wanapp)
 73ea1194a4d790463a4e9f1351f4c9b8f3224f34bc4fe663712ffb2e4104447d  tranScreen.apk
 
-# Signing certificate shared by all vendor APKs above. Subject:
+# App store preinstalled in /system/app, with its own certificate (CN=CHIHI)
+1ff4e3d1e1ff93fa00c4310b1b3262312ff7af14e2e52224c11cea48b885d95a  AppStore_AS21002.apk      (com.android.fungo)
+31d90c3ae5f3bb374bf1dd44930c4259fe9f0a330d5ba1f3928845ca9ebd01d6  signing-cert of AppStore_AS21002.apk (sha256 of DER)
+
+# Signing certificate shared by the vendor APKs in the list before that. Subject:
 # C=TW, ST=TW, L=New Taipei, O=Micro-Star, OU=Research Center, CN=rc, emailAddress=rc@msi.com
 16af60cf2f399316e974d3c81078cd3afed3c2485922c89e4f7aa64350e0d749  signing-cert (sha256 of DER)
