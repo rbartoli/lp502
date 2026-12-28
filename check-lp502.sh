@@ -74,7 +74,7 @@ pkgs=$(sh_ 'pm list packages' | tr -d '\r' | sed -n 's/^package://p')
 off=$(sh_ 'pm list packages -d' | tr -d '\r' | sed -n 's/^package://p')
 [ -n "$pkgs" ] || flag "could not list packages: the package checks below are incomplete"
 for p in com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota com.fotas.wanapp \
-         com.android.toofifi com.toofifi.miracast; do
+         com.android.fungo com.android.toofifi com.toofifi.miracast; do
   printf '%s\n' "$pkgs" | grep -Fqx -- "$p" || continue
   if printf '%s\n' "$off" | grep -Fqx -- "$p"; then ok "installed but disabled: $p"; else flag "installed and enabled: $p"; fi
 done

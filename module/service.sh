@@ -18,7 +18,7 @@ PORT=1234
 CHAIN=lp502
 RECHECK_SECONDS=30
 STOP_WAIT_SECONDS=10
-PACKAGES="com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota com.fotas.wanapp com.android.toofifi com.toofifi.miracast"
+PACKAGES="com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota com.fotas.wanapp com.android.fungo com.android.toofifi com.toofifi.miracast"
 A11Y_PKG=com.chiptrip.assist
 
 # The adb shell can write /data/local/tmp, so never write through $LOG: copy to
