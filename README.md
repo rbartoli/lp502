@@ -154,7 +154,7 @@ So keep it on a guest network, and block the domains in `ioc/ioc-domains.txt`, w
    adb shell rm /data/local/tmp/lp502-module.log
    ```
 
-The restore checks the backup's hashes and that it came from the same unit, then compares both partitions with stock after a reboot. I ran the whole undo on my projector on 27/12/2026: it started normally, both partitions matched stock, and the check found the same 14 things as before I rooted it.
+The restore checks the backup's hashes and that it came from the same unit, then compares both partitions with stock after a reboot. I ran the whole undo on my projector on 27/12/2026: it started normally, both partitions matched stock, and the check, which did not look for `com.android.fungo` yet, found the same 14 things as before I rooted it.
 
 ## If it doesn't boot
 
