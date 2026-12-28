@@ -17,7 +17,7 @@ No firmware is hosted here. The scripts read, patch and restore the partitions o
 
 ## What the check finds
 
-On the stock unit I tested (build `Projector_aw_202607301825`, Android 14) it prints 15 flags. After the clean and the module, 5 are left.
+On the stock unit I tested (build `Projector_aw_202607301825`, Android 14, although its About page says 13) it prints 15 flags. After the clean and the module, 5 are left.
 
 | Finding | Why it matters | After the module |
 |---|---|---|
@@ -40,9 +40,9 @@ The firmware carries the brand name `ADT-3`, which is also on the device list HU
 
 ### Not every LP-502 runs this firmware
 
-In October 2026 the security firm SySS published [five advisories on the LP-502](https://www.syss.de/en/pentest-blog/vulnerabilities-in-maginon-hd-led-projector-lp-502). Their unit ran Android 13 with a build from December 2025. At boot it tried to download a script over plain FTP and ran it as root if there was one, and it could also run scripts from a USB stick. They reported no reply from the manufacturer.
+In October 2026 the security firm SySS published [five advisories on the LP-502](https://www.syss.de/en/pentest-blog/vulnerabilities-in-maginon-hd-led-projector-lp-502). They describe theirs as running Android 13, with a build from December 2025. At boot it tried to download a script over plain FTP and ran it as root if there was one, and it could also run scripts from a USB stick. They reported no reply from the manufacturer.
 
-I searched a full dump of my newer unit for common FTP commands and for the USB folder and script names in those advisories, and found no script that uses them. That was a plain-text search, so it doesn't rule out a changed or packed version. The module was not built for those holes. If your unit runs Android 13, keep it off the network: by default, the scripts here refuse to modify it.
+I searched a full dump of my newer unit for common FTP commands and for the USB folder and script names in those advisories, and found no script that uses them. That was a plain-text search, so it doesn't rule out a changed or packed version. The module was not built for those holes. Go by the build (**Android TV OS build** on the About page, or `build:` in the check), not by the Android version: my unit's own About page says 13, but its system is Android 14. If your build is a different one, keep it off the network. By default, the scripts here refuse to modify it.
 
 ## Connect over USB
 
@@ -51,8 +51,8 @@ You need a **USB-A to USB-A cable** and `adb` (Android platform-tools). Such cab
 On the projector:
 
 1. Skip Wi-Fi during setup.
-2. Open Settings → **Other** → **Settings**, which is the full Android settings.
-3. Open **About** and press **Build** seven times, then open **Developer options**.
+2. Open the full Android settings. From the original home screen that is **Settings** → **Other** → **App Settings**. In the list of apps, pick the first **Settings** (`com.android.tv.settings`) and press **Open**. Take care on the way: **Factory reset** is next to App Settings.
+3. Go to **Device Preferences** → **About** and press **Android TV OS build** seven times, then open **Developer options**.
 4. Turn on **USB debugging** and **USB0 device mode**. The second one makes the USB port act as a device.
 5. Disconnect every other Android device, wireless ones too, so that every command reaches the projector.
 6. Connect the cable to the computer and accept "Allow USB debugging?" on the projector.
@@ -88,7 +88,7 @@ It exits with 0 when there are no flags, 1 when there are some, and 2 when it co
 ## Neutralise
 
 > [!WARNING]
-> This writes two boot partitions. It has worked on one unit, mine. Since then I have added more safety checks, tested only against a simulated device. If a write goes wrong, the projector may not start again: its second boot slot is empty, so there is nothing to fall back on, and this repo has no tool to recover it. Read [If it doesn't boot](#if-it-doesnt-boot) first.
+> This writes two boot partitions. It has worked on one unit, mine. Since then I have added more safety checks to `clean-lp502.sh`. On the projector they have run only up to the first write, with `--prepare`; the rest is tested against a simulated device. If a write goes wrong, the projector may not start again: its second boot slot is empty, so there is nothing to fall back on, and this repo has no tool to recover it. Read [If it doesn't boot](#if-it-doesnt-boot) first.
 
 You also need `python3`, `unzip`, `sha256sum` and `split` (on macOS, from GNU coreutils; I have only run this on Linux), and `Magisk-v31.1.apk` from [Magisk's releases](https://github.com/topjohnwu/Magisk/releases/tag/v31.1).
 
@@ -137,7 +137,7 @@ So keep it on a guest network, and block the domains in `ioc/ioc-domains.txt`, w
 ## Undo
 
 1. Remove the module in the Magisk app and reboot.
-2. Turn the apps back on. The accessibility service stays off unless you enable it in Settings:
+2. Turn the apps back on. On my unit the accessibility service was on again after the next reboot:
    ```sh
    for p in com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota \
             com.fotas.wanapp com.android.fungo com.android.toofifi \
@@ -149,8 +149,12 @@ So keep it on a guest network, and block the domains in `ioc/ioc-domains.txt`, w
    ```sh
    ./restore-lp502.sh lp502-backup-20261227-030956-c8IV && adb uninstall com.topjohnwu.magisk
    ```
+4. Delete the module's old log, or the check reports it as out of date:
+   ```sh
+   adb shell rm /data/local/tmp/lp502-module.log
+   ```
 
-The restore checks the backup's hashes and that it came from the same unit, then compares both partitions with stock after a reboot. **I have tested it against a simulated device, not yet on the projector.**
+The restore checks the backup's hashes and that it came from the same unit, then compares both partitions with stock after a reboot. I ran the whole undo on my projector on 27/12/2026: it started normally, both partitions matched stock, and the check, which did not look for `com.android.fungo` yet, found the same 14 things as before I rooted it.
 
 ## If it doesn't boot
 
