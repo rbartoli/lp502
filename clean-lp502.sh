@@ -225,7 +225,7 @@ if [ "$DEBLOAT" -eq 1 ]; then
   left=0
   echo "== Disable vendor packages (reversible with pm enable) =="
   for p in com.chiptrip.assist com.chiptrip.clearmemory com.adups.fota com.fotas.wanapp \
-           com.android.toofifi com.toofifi.miracast; do
+           com.android.fungo com.android.toofifi com.toofifi.miracast; do
     if sh_ok "pm disable-user --user 0 $p >/dev/null 2>&1"; then echo "  disabled: $p"; else echo "  NOT disabled: $p"; left=1; fi
   done
   [ "$left" -eq 0 ] || fail "rooted, but not every package was disabled (above); the stock images are in $BACKUP/"
